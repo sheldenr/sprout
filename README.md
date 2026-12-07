@@ -2,7 +2,7 @@
 
 <p align="center">Simple customizable New Tab page that organizes your bookmarks into an obsidian-like graph view.</p>
 
-![Sprout Screenshot](screenshot.png)
+![Sprout Screenshot](screenshot.gif)
 
 ## Features
 
