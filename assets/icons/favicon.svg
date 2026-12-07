@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <g fill="#828e6f" transform="translate(15 15) scale(0.7)">
+    <circle cx="10" cy="10" r="10" />
+    <circle cx="90" cy="10" r="10" />
+    <circle cx="10" cy="90" r="10" />
+    <circle cx="90" cy="90" r="10" />
+
+    <path d="M 60 20 L 50 20 A 10 10 0 1 1 60 10 Z" />
+    <path d="M 60 20 L 70 20 A 10 10 0 1 1 60 30 Z" />
+
+    <path d="M 80 60 L 80 50 A 10 10 0 1 1 90 60 Z" />
+    <path d="M 80 60 L 80 70 A 10 10 0 1 1 70 60 Z" />
+
+    <path d="M 40 80 L 50 80 A 10 10 0 1 1 40 90 Z" />
+    <path d="M 40 80 L 30 80 A 10 10 0 1 1 40 70 Z" />
+
+    <path d="M 20 40 L 20 50 A 10 10 0 1 1 10 40 Z" />
+    <path d="M 20 40 L 20 30 A 10 10 0 1 1 30 40 Z" />
+  </g>
+</svg>

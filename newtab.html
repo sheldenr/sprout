@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian" data-achromatic="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="stage">
+      <canvas id="graph-canvas" aria-label="Interactive link graph canvas"></canvas>
+
+    <!-- Minimal Top Corner HUD -->
+    <header class="hud-top">
+      <div class="masthead">
+        <div class="status-strip">
+          <div id="local-notice" class="notice-tag notice-tag--accent" hidden>
+            <span id="local-notice-text">Local Graph</span>
+            <button id="btn-exit-local" class="text-action" type="button">Exit (Esc)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="clock-block" class="clock-block" aria-label="Current Time and Date">
+          <time id="clock-time" class="clock-time">00:00</time>
+          <div id="clock-date" class="clock-date"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom-Left Weather -->
+    <div id="weather-chip" class="weather-chip" hidden aria-label="Current Weather">
+      <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+      <span id="weather-temp" class="weather-temp"></span>
+    </div>
+
+    <!-- Bottom-Right Settings Gear Trigger -->
+    <button id="btn-controls" class="btn btn--icon settings-fab" type="button" aria-expanded="false" aria-controls="controls-rail" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
+
+    <!-- Bottom Quote Area -->
+    <footer id="quote-dock" class="quote-dock" aria-label="Daily Quote">
+      <div class="quote-line">
+        <blockquote id="quote-text" class="quote-text"></blockquote>
+        <span id="quote-author" class="quote-author"></span>
+      </div>
+      <span class="quote-actions">
+        <button id="btn-next-quote" class="icon-pill" type="button" title="Next Quote">↻</button>
+        <button id="btn-edit-quotes" class="icon-pill" type="button" title="Edit Quotes">Edit</button>
+      </span>
+    </footer>
+
+    <!-- Blurred Quote Editor Sub-Menu -->
+    <form id="quote-sheet" class="quote-sheet" hidden aria-label="Edit Custom Quotes">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Quotes</h3>
+        <button id="btn-close-quote-sheet" class="btn btn--sm btn--subtle" type="button" aria-label="Close">×</button>
+      </div>
+      <div>
+        <label class="field-label" for="field-quotes">One per line (Quote — Author)</label>
+        <textarea id="field-quotes" class="textarea-field" rows="6" placeholder="Simplicity is about subtracting the obvious. — John Maeda"></textarea>
+      </div>
+      <div class="btn-grid-2">
+        <button id="btn-reset-quotes" class="btn btn--subtle" type="button">Restore Defaults</button>
+        <button class="btn btn--primary" type="submit">Save Quotes</button>
+      </div>
+    </form>
+
+    <!-- Bottom-Left Blurred Node Inspector -->
+    <section id="inspector" class="inspector" hidden aria-label="Selected Node Inspector">
+      <div class="inspector-head">
+        <div>
+          <span id="insp-kicker" class="inspector-kicker">Bookmark · 0 connections</span>
+          <h3 id="insp-title" class="inspector-title"></h3>
+        </div>
+        <button id="btn-close-insp" class="btn btn--sm btn--subtle" type="button" aria-label="Close inspector">×</button>
+      </div>
+
+      <a id="insp-url" class="inspector-url" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+      <p id="insp-note" class="inspector-note" hidden></p>
+      <div id="insp-tags" class="chip-list" hidden></div>
+
+      <div id="insp-neighbors-wrap" class="control-col" hidden>
+        <span class="field-label">Connected Nodes</span>
+        <div id="insp-neighbors" class="chip-list"></div>
+      </div>
+
+      <div class="inspector-actions">
+        <button id="insp-open" class="btn btn--sm btn--primary" type="button">Open</button>
+        <button id="insp-local" class="btn btn--sm btn--subtle" type="button">1-Hop</button>
+        <button id="insp-pin" class="btn btn--sm btn--subtle" type="button">Pin</button>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="empty-state" hidden>
+      <h2 id="empty-title">No Bookmarks Found</h2>
+      <p id="empty-desc">No bookmarks exist in the selected folder scope.</p>
+    </section>
+
+    <!-- Blurred Context Menu -->
+    <div id="context-menu" class="context-menu" hidden role="menu"></div>
+
+    <!-- Blurred Hover Tooltip -->
+    <div id="hover-tip" class="hover-tip" hidden></div>
+    </main>
+
+    <!-- Right Docked Settings Sidebar (pushes stage, matches canvas bg) -->
+    <aside id="controls-rail" class="controls-rail" aria-hidden="true" aria-label="Settings">
+      <div class="rail-header">
+        <h2 class="rail-title">Settings</h2>
+      </div>
+
+      <div class="rail-scroll">
+        <!-- TIME & WEATHER -->
+        <section class="accordion" data-open="true">
+          <button class="accordion-trigger" type="button" aria-expanded="true">
+            <span class="accordion-label">Time &amp; Weather</span>
+            <span class="accordion-chevron" aria-hidden="true">›</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="accordion-body">
+                <label class="control-row">
+                  <span>Show Time</span>
+                  <input id="opt-show-clock" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>24-Hour Format</span>
+                  <input id="opt-clock-24h" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Show Seconds</span>
+                  <input id="opt-clock-seconds" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Show AM / PM</span>
+                  <input id="opt-clock-ampm" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Show Date</span>
+                  <input id="opt-show-date" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Show Weather</span>
+                  <input id="opt-show-weather" class="toggle-input" type="checkbox" />
+                </label>
+                <div class="control-col">
+                  <span class="field-label">Weather Location</span>
+                  <div class="inline-row">
+                    <input id="opt-weather-city" class="input-field" type="text" placeholder="City (e.g. Tokyo)" />
+                    <button id="btn-weather-set" class="btn btn--sm btn--subtle" type="button">Set</button>
+                    <button id="btn-weather-geo" class="btn btn--sm btn--subtle" type="button" title="Use Browser Location">Auto</button>
+                  </div>
+                </div>
+                <div class="control-row">
+                  <span>Temperature Unit</span>
+                  <select id="opt-weather-unit" class="select-field" style="width: auto;">
+                    <option value="c">°C</option>
+                    <option value="f">°F</option>
+                  </select>
+                </div>
+                <div id="weather-status" class="status-note" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPEARANCE -->
+        <section class="accordion" data-open="true">
+          <button class="accordion-trigger" type="button" aria-expanded="true">
+            <span class="accordion-label">Appearance</span>
+            <span class="accordion-chevron" aria-hidden="true">›</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="accordion-body">
+                <div class="control-row">
+                  <span>Font</span>
+                  <select id="opt-font" class="select-field" style="width: auto;">
+                    <option value="redhat">Red Hat</option>
+                    <option value="serif">Editorial Serif</option>
+                    <option value="mono">Source Code Pro</option>
+                    <option value="system">System UI</option>
+                  </select>
+                </div>
+
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Background Color</span>
+                    <button id="btn-reset-bg" class="text-action" type="button">Reset</button>
+                  </div>
+                  <div class="swatch-row">
+                    <button class="swatch-btn" type="button" data-bg-preset="#0b0b0a" style="background:#0b0b0a" title="Near Black"></button>
+                    <button class="swatch-btn" type="button" data-bg-preset="#141513" style="background:#141513" title="Obsidian"></button>
+                    <button class="swatch-btn" type="button" data-bg-preset="#0a0e14" style="background:#0a0e14" title="Midnight Ink"></button>
+                    <button class="swatch-btn" type="button" data-bg-preset="#19161b" style="background:#19161b" title="Plum Slate"></button>
+                    <button class="swatch-btn" type="button" data-bg-preset="#f1efe8" style="background:#f1efe8" title="Bone"></button>
+                    <button id="opt-bg-color" class="color-picker-wrap color-picker-wrap--circle" type="button" title="Custom Background Color" aria-label="Custom Background Color">
+                      <svg class="color-picker-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13.5 3.5l3 3-1.8 1.8-3-3 1.8-1.8z" />
+                        <path d="M12.2 6.8L5.5 13.5 4 16l2.5-1.5 6.7-6.7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <span>Accent Color</span>
+                  <div class="inline-row">
+                    <button id="opt-accent-color" class="color-picker-wrap" type="button" title="Custom Accent Color" aria-label="Custom Accent Color">
+                      <svg class="color-picker-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13.5 3.5l3 3-1.8 1.8-3-3 1.8-1.8z" />
+                        <path d="M12.2 6.8L5.5 13.5 4 16l2.5-1.5 6.7-6.7" />
+                      </svg>
+                    </button>
+                    <button id="btn-reset-accent" class="text-action" type="button">Reset</button>
+                  </div>
+                </div>
+
+                <label class="control-row">
+                  <span>Color Folder Nodes</span>
+                  <input id="opt-folder-color-enabled" class="toggle-input" type="checkbox" />
+                </label>
+
+                <label class="control-row">
+                  <span>Pure Achromatic</span>
+                  <input id="opt-achromatic" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Directional Arrows</span>
+                  <input id="opt-arrows" class="toggle-input" type="checkbox" />
+                </label>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Text Fade Threshold</span>
+                    <span id="val-text-fade" class="control-val">0.90</span>
+                  </div>
+                  <input id="opt-text-fade" class="slider" type="range" min="0.2" max="2.2" step="0.05" />
+                </div>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Node Size</span>
+                    <span id="val-node-size" class="control-val">1.00</span>
+                  </div>
+                  <input id="opt-node-size" class="slider" type="range" min="0.6" max="1.8" step="0.05" />
+                </div>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Link Thickness</span>
+                    <span id="val-link-thick" class="control-val">0.50</span>
+                  </div>
+                  <input id="opt-link-thick" class="slider" type="range" min="0.5" max="2.4" step="0.1" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUOTES -->
+        <section class="accordion" data-open="false">
+          <button class="accordion-trigger" type="button" aria-expanded="false">
+            <span class="accordion-label">Quotes</span>
+            <span class="accordion-chevron" aria-hidden="true">›</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="accordion-body">
+                <label class="control-row">
+                  <span>Show Quotes</span>
+                  <input id="opt-show-quotes" class="toggle-input" type="checkbox" />
+                </label>
+                <div class="control-col">
+                  <span class="field-label">Add Quote</span>
+                  <input id="quote-add-text" class="input-field" type="text" placeholder="Quote text…" />
+                  <div class="inline-row">
+                    <input id="quote-add-author" class="input-field" type="text" placeholder="Author (optional)" />
+                    <button id="btn-quote-add" class="btn btn--sm btn--primary" type="button">Add</button>
+                  </div>
+                </div>
+                <div id="quotes-manage-list" class="quote-manage-list"></div>
+                <button id="btn-quotes-restore" class="btn btn--sm btn--subtle" type="button">Restore Default Quotes</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GRAPH FILTERS -->
+        <section class="accordion" data-open="false">
+          <button class="accordion-trigger" type="button" aria-expanded="false">
+            <span class="accordion-label">Graph Filters</span>
+            <span class="accordion-chevron" aria-hidden="true">›</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="accordion-body">
+                <div class="control-col">
+                  <span class="field-label">Filter Nodes</span>
+                  <input id="search-input" class="input-field" type="search" placeholder="Filter by title, #tag, domain…" autocomplete="off" spellcheck="false" />
+                </div>
+                <label class="control-row">
+                  <span>Show Orphan Nodes</span>
+                  <input id="opt-orphans" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Link Shared Domains</span>
+                  <input id="opt-link-domain" class="toggle-input" type="checkbox" />
+                </label>
+                <label class="control-row">
+                  <span>Show Folder Nodes</span>
+                  <input id="opt-bm-folders" class="toggle-input" type="checkbox" />
+                </label>
+                <div class="control-col">
+                  <span class="field-label">Bookmark Folder Scope</span>
+                  <select id="opt-bm-folder-id" class="select-field">
+                    <option value="all">All Bookmarks</option>
+                  </select>
+                </div>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Max Nodes</span>
+                    <span id="val-bm-max" class="control-val">350</span>
+                  </div>
+                  <input id="opt-bm-max" class="slider" type="range" min="50" max="800" step="25" />
+                </div>
+                <div class="control-col">
+                  <span class="field-label">Node Click Behavior</span>
+                  <select id="opt-click-action" class="select-field">
+                    <option value="open">Open Link (Right-click inspects)</option>
+                    <option value="inspect">Inspect Node (Dbl-click opens)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORCES -->
+        <section class="accordion" data-open="false">
+          <button class="accordion-trigger" type="button" aria-expanded="false">
+            <span class="accordion-label">Forces</span>
+            <span class="accordion-chevron" aria-hidden="true">›</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="accordion-body">
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Center Force</span>
+                    <span id="val-center-force" class="control-val">0.24</span>
+                  </div>
+                  <input id="opt-center-force" class="slider" type="range" min="0" max="1" step="0.02" />
+                </div>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Repel Force</span>
+                    <span id="val-repel-force" class="control-val">0.58</span>
+                  </div>
+                  <input id="opt-repel-force" class="slider" type="range" min="0.1" max="1.2" step="0.02" />
+                </div>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Link Force</span>
+                    <span id="val-link-force" class="control-val">0.48</span>
+                  </div>
+                  <input id="opt-link-force" class="slider" type="range" min="0.05" max="1" step="0.02" />
+                </div>
+                <div class="control-col">
+                  <div class="control-header">
+                    <span>Link Distance</span>
+                    <span id="val-link-dist" class="control-val">120</span>
+                  </div>
+                  <input id="opt-link-dist" class="slider" type="range" min="45" max="260" step="5" />
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btn-reheat" class="btn btn--sm btn--subtle" type="button">Reheat</button>
+                  <button id="btn-freeze" class="btn btn--sm btn--subtle" type="button">Freeze</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

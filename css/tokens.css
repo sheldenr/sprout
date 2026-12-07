@@ -1,0 +1,203 @@
+/* Self-hosted OFL typography — zero network requests, zero CSP friction */
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/RedHatDisplay-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/RedHatDisplay-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/RedHatDisplay-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("../assets/fonts/RedHatText-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("../assets/fonts/RedHatText-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("../assets/fonts/RedHatText-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../assets/fonts/STIXTwoText-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../assets/fonts/STIXTwoText-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("../assets/fonts/SourceCodePro-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("../assets/fonts/SourceCodePro-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Red Hat Display", sans-serif;
+  --font-body: "Red Hat Text", sans-serif;
+  --font-editorial: "STIX Two Text", Georgia, serif;
+
+  /* 4pt spatial scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Modular UI type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+
+  /* Exponential deceleration */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --radius-menu: 20px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+  --blur-glass: blur(26px) saturate(125%);
+  --rail-width: 332px;
+}
+
+/* Polarity 1: OBSIDIAN (Phosphor-on-Near-Black Dark) */
+:root,
+[data-theme="obsidian"] {
+  --bg-canvas: oklch(0.068 0.003 110);
+  --bg-surface: oklch(0.14 0.005 110 / 0.56);
+  --bg-surface-strong: oklch(0.15 0.006 110 / 0.68);
+  --bg-control: oklch(0.24 0.007 110 / 0.45);
+  --bg-hover: oklch(0.32 0.008 110 / 0.58);
+
+  --ink-primary: oklch(0.95 0.011 105);
+  --ink-secondary: oklch(0.79 0.009 105);
+  --ink-muted: oklch(0.64 0.008 105);
+
+  --divider-soft: oklch(0.92 0.01 105 / 0.11);
+  --track-bg: oklch(0.92 0.01 105 / 0.18);
+  --track-active: oklch(0.92 0.01 105 / 0.34);
+
+  --accent: #828e6f;
+  --accent-ink: #141711;
+  --accent-subtle: rgba(130, 142, 111, 0.18);
+  --danger: oklch(0.72 0.16 26);
+
+  --lh-body: 1.55;
+
+  /* Canvas renderer palette */
+  --graph-bg: #0b0b0a;
+  --graph-node: #e5e3db;
+  --graph-node-border: rgba(255, 255, 255, 0.42);
+  --graph-folder: var(--graph-accent);
+  --graph-node-muted: rgba(229, 227, 219, 0.14);
+  --graph-node-muted-border: rgba(229, 227, 219, 0.14);
+  --graph-edge: rgba(229, 227, 219, 0.22);
+  --graph-edge-implicit: rgba(229, 227, 219, 0.13);
+  --graph-edge-active: #e5e3db;
+  --graph-edge-muted: rgba(229, 227, 219, 0.045);
+  --graph-label: #eeece5;
+  --graph-label-muted: rgba(238, 236, 229, 0.36);
+  --graph-label-bg: rgba(11, 11, 10, 0.88);
+  --graph-accent: #828e6f;
+  --graph-pin: #9a9b94;
+}
+
+/* Polarity 2: BONE (India Ink-on-Bone Light) */
+[data-theme="bone"] {
+  --bg-canvas: oklch(0.955 0.012 88);
+  --bg-surface: oklch(0.91 0.014 88 / 0.66);
+  --bg-surface-strong: oklch(0.93 0.012 88 / 0.84);
+  --bg-control: oklch(0.85 0.014 88 / 0.52);
+  --bg-hover: oklch(0.82 0.015 88 / 0.68);
+
+  --ink-primary: oklch(0.16 0.01 80);
+  --ink-secondary: oklch(0.35 0.01 80);
+  --ink-muted: oklch(0.47 0.01 80);
+
+  --divider-soft: oklch(0.18 0.01 80 / 0.12);
+  --track-bg: oklch(0.18 0.01 80 / 0.18);
+  --track-active: oklch(0.18 0.01 80 / 0.30);
+
+  --accent: #828e6f;
+  --accent-ink: #141711;
+  --accent-subtle: rgba(130, 142, 111, 0.22);
+  --danger: oklch(0.52 0.20 26);
+
+  --lh-body: 1.48;
+
+  /* Canvas renderer palette */
+  --graph-bg: #f1efe8;
+  --graph-node: #1d1c19;
+  --graph-node-border: rgba(255, 255, 255, 0.24);
+  --graph-folder: var(--graph-accent);
+  --graph-node-muted: rgba(29, 28, 25, 0.14);
+  --graph-node-muted-border: rgba(255, 255, 255, 0.32);
+  --graph-edge: rgba(29, 28, 25, 0.22);
+  --graph-edge-implicit: rgba(29, 28, 25, 0.13);
+  --graph-edge-active: #1d1c19;
+  --graph-edge-muted: rgba(29, 28, 25, 0.045);
+  --graph-label: #181715;
+  --graph-label-muted: rgba(24, 23, 21, 0.36);
+  --graph-label-bg: rgba(241, 239, 232, 0.86);
+  --graph-accent: #828e6f;
+  --graph-pin: #6d6a63;
+}
+
+/* Pure Achromatic override */
+[data-theme="obsidian"][data-achromatic="true"] {
+  --accent: oklch(0.95 0 0);
+  --accent-ink: oklch(0.14 0 0);
+  --accent-subtle: oklch(0.95 0 0 / 0.14);
+  --graph-accent: #f2f2f2;
+}
+
+[data-theme="bone"][data-achromatic="true"] {
+  --accent: oklch(0.16 0 0);
+  --accent-ink: oklch(0.96 0 0);
+  --accent-subtle: oklch(0.16 0 0 / 0.12);
+  --graph-accent: #181818;
+}

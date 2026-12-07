@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Sprout",
+  "version": "1.0.0",
+  "description": "Grow your bookmarks into a calm, interactive force-directed graph on every new tab — with customizable themes, clock, weather, and quotes.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "bookmarks"
+  ],
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sprout-newtab@local.extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}
