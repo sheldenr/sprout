@@ -83,10 +83,10 @@ export class GraphEngine {
   readPalette() {
     const styles = getComputedStyle(document.documentElement);
     const get = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
-    const accent = get('--graph-accent', '#828e6f');
-    const folder = get('--graph-folder', '#828e6f');
+    const accent = get('--graph-accent', '#e39056');
+    const folder = get('--graph-folder', '#e39056');
     return {
-      bg: get('--graph-bg', '#0b0b0a'),
+      bg: get('--graph-bg', '#141513'),
       node: get('--graph-node', '#e5e3db'),
       nodeBorder: get('--graph-node-border', 'rgba(255, 255, 255, 0.42)'),
       folder,
@@ -99,7 +99,7 @@ export class GraphEngine {
       edgeMuted: get('--graph-edge-muted', 'rgba(228, 226, 218, 0.05)'),
       label: get('--graph-label', '#e4e2da'),
       labelMuted: get('--graph-label-muted', 'rgba(238, 236, 229, 0.36)'),
-      labelBg: get('--graph-label-bg', 'rgba(23, 24, 22, 0.84)'),
+      labelBg: get('--graph-label-bg', 'rgba(20, 21, 19, 0.88)'),
       accent,
       accentBorder: lightenColor(accent, 0.22),
       pin: get('--graph-pin', '#a0a19a'),

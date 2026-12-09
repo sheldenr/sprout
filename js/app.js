@@ -347,10 +347,10 @@ function applyTheme() {
   }
 
   // Sync color input previews, contrasting icon colors & swatch highlights
-  const activeBg = s.customBg || (effectiveTheme === 'obsidian' ? '#0b0b0a' : '#f1efe8');
+  const activeBg = s.customBg || (effectiveTheme === 'obsidian' ? '#141513' : '#f1efe8');
   const activeAccent = s.achromatic
     ? (effectiveTheme === 'obsidian' ? '#f2f2f2' : '#181818')
-    : (s.customAccent || '#828e6f');
+    : (s.customAccent || '#e39056');
 
   const syncPickerContrast = (btnEl, hex) => {
     btnEl.style.background = hex;
@@ -1019,7 +1019,7 @@ function bindEvents() {
   els.optBgColor.addEventListener('click', (e) => {
     e.stopPropagation();
     closeAllCustomMenus();
-    colorPopover.open(els.optBgColor, els.optBgColor.dataset.color || '#0b0b0a', {
+    colorPopover.open(els.optBgColor, els.optBgColor.dataset.color || '#141513', {
       onInput: (hex) => {
         state.settings.customBg = hex;
         applyTheme();
@@ -1050,7 +1050,7 @@ function bindEvents() {
   els.optAccentColor.addEventListener('click', (e) => {
     e.stopPropagation();
     closeAllCustomMenus();
-    colorPopover.open(els.optAccentColor, els.optAccentColor.dataset.color || '#828e6f', {
+    colorPopover.open(els.optAccentColor, els.optAccentColor.dataset.color || '#e39056', {
       onInput: (hex) => {
         state.settings.customAccent = hex;
         state.settings.achromatic = false;

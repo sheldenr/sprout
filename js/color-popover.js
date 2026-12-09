@@ -88,7 +88,7 @@ export class ColorPopover {
     this.hexInput.className = 'input-field cp-hex-input';
     this.hexInput.maxLength = 7;
     this.hexInput.spellcheck = false;
-    this.hexInput.placeholder = '#0b0b0a';
+    this.hexInput.placeholder = '#141513';
     hexRow.append(this.previewDot, this.hexInput);
 
     this.el.append(this.svCanvas, this.hueCanvas, hexRow);

@@ -22,10 +22,9 @@ export const DEFAULT_QUOTES = [
 export const DEFAULT_SETTINGS = {
   theme: 'obsidian',           // 'obsidian' | 'bone'
   fontFamily: 'redhat',        // 'redhat' | 'serif' | 'mono' | 'system'
-  customBg: '',                // hex override e.g. '#0b0b0a'
+  customBg: '',                // hex override e.g. '#141513'
   customAccent: '',            // hex override
-  folderColorEnabled: false,   // false = normal node color (larger radius); true = accent color
-  folderStyleV4: true,
+  folderColorEnabled: true,    // false = normal node color (larger radius); true = accent color
   achromatic: false,
   clickAction: 'open',         // 'open' | 'inspect'
   clock24h: false,
@@ -122,10 +121,6 @@ export async function loadPersistedState() {
     return { settings: { ...DEFAULT_SETTINGS } };
   }
   const merged = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
-  if (!saved.settings?.folderStyleV4) {
-    merged.folderColorEnabled = false;
-    merged.folderStyleV4 = true;
-  }
   if (!saved.settings?.linkThickV5) {
     merged.linkThickness = 0.5;
     merged.linkThickV5 = true;
